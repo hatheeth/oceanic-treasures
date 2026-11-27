@@ -4,8 +4,10 @@
 import { useState } from "react";
 import Input from "@/app/components/ui/Input";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function SignUpForm() {
+    const router = useRouter();
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -43,8 +45,7 @@ export default function SignUpForm() {
             console.log("Submitting data:", formData);
             await new Promise((resolve) => setTimeout(resolve, 1500)); // Fake 1.5s delay
 
-            // If successful, you'd usually redirect here:
-            // router.push("/dashboard"); 
+            router.push("/homepage");  
 
         } catch (error) {
             console.error("Login failed:", error);
@@ -145,8 +146,8 @@ export default function SignUpForm() {
                     disabled={isLoading} // Disable if loading
                     className={`mt-4 w-full py-3.5 px-4 rounded-sm text-sm font-medium transition-colors flex items-center justify-center gap-2
     ${isLoading
-                            ? "bg-teal-900/70 text-white/70 cursor-not-allowed" // Styles when loading
-                            : "bg-teal-900 text-white hover:bg-teal-800"        // Styles when normal
+                            ? "bg-teal-900/70 text-white/70 cursor-not-allowed" 
+                            : "bg-teal-900 text-white hover:bg-teal-800"          
                         }`}
                 >
                     {isLoading ? (
