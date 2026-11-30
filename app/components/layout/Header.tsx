@@ -2,19 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useCart } from "@/app/context/CartContext";
+import { useAuth } from "@/app/context/authContext";
 
 export default function Header() {
+  const { user } = useAuth();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { cartCount, isLoaded } = useCart();
+
 
   return (
     <header className="w-full bg-[#F9F7F2] border-b border-gray-200 py-5 px-6 lg:px-12 flex items-center justify-between relative z-50">
-      
+
       {/* 1. Left Side: Mobile Menu Button + Logo */}
       <div className="flex items-center gap-4">
-        
+
         {/* Hamburger Button (Visible only on mobile) */}
-        <button 
+        <button
           onClick={() => setIsMobileMenuOpen(true)}
           className="lg:hidden text-[#173F40] hover:text-teal-700 transition-colors"
           aria-label="Open menu"
@@ -51,10 +56,10 @@ export default function Header() {
 
       {/* 3. Utility Icons */}
       <div className="flex items-center gap-5 text-[#173F40]">
-        
+
         {/* Search Component */}
         <div className="relative flex items-center">
-          <div 
+          <div
             className={`absolute right-8 flex items-center transition-all duration-300 ease-in-out origin-right
               ${isSearchOpen ? "w-48 lg:w-64 opacity-100 scale-x-100" : "w-0 opacity-0 scale-x-0 pointer-events-none"}`}
           >
@@ -71,9 +76,9 @@ export default function Header() {
             </svg>
           </div>
 
-          <button 
+          <button
             onClick={() => setIsSearchOpen(true)}
-            className={`hover:text-teal-700 transition-all duration-300 ${isSearchOpen ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-5"}`} 
+            className={`hover:text-teal-700 transition-all duration-300 ${isSearchOpen ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-5"}`}
             aria-label="Search"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
@@ -83,10 +88,16 @@ export default function Header() {
         </div>
 
         {/* User Icon */}
-        <Link href="/login" className="hover:text-teal-700 transition-colors" aria-label="Account">
+        <Link
+          href={user ? "/account/orders" : "/login"}
+          className="hover:text-teal-700 transition-colors flex items-center gap-2"
+          aria-label="Account"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
           </svg>
+          {/* Optional: Show "Guest" or User's name */}
+          {!user && <span className="text-xs hidden lg:block">Guest</span>}
         </Link>
 
         {/* Cart Icon */}
@@ -94,25 +105,27 @@ export default function Header() {
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
           </svg>
-          <span className="text-xs font-medium">0</span>
+          <span className="text-xs font-medium">
+            {isLoaded ? cartCount : 0} {/* <-- Show 0 until loaded */}
+          </span>
         </Link>
       </div>
 
-      <div 
+      <div
         className={`fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 lg:hidden
           ${isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
         onClick={() => setIsMobileMenuOpen(false)}
       />
 
-     
-      <div 
+
+      <div
         className={`fixed top-0 left-0 h-full w-[80%] max-w-sm bg-[#F9F7F2] z-50 shadow-xl transform transition-transform duration-300 ease-in-out lg:hidden flex flex-col
           ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        
+
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <span className="font-serif text-xl text-[#173F40] font-semibold">Menu</span>
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(false)}
             className="text-gray-500 hover:text-[#173F40]"
             aria-label="Close menu"

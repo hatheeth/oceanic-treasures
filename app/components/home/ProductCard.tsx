@@ -1,17 +1,7 @@
-// components/home/ProductCard.tsx
+// app/components/home/ProductCard.tsx
 import Image from "next/image";
 import Link from "next/link";
-
-// 1. Define the shape of your product data (matches a typical backend response)
-export interface Product {
-  id: string;
-  name: string;
-  category: string; // e.g., "Ceramic"
-  color: string;    // e.g., "soft ivory"
-  price: number;
-  imageUrl: string;
-  href: string;
-}
+import { Product } from "@/app/products/data"; // Import the actual interface from data.ts
 
 interface ProductCardProps {
   product: Product;
@@ -19,16 +9,16 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={product.href} className="group flex flex-col">
+    <Link href={`/products/${product.slug}/${product.id}`} className="group flex flex-col">
       
       {/* Image Container */}
-      <div className="relative w-full aspect-[4/5] bg-gray-200 overflow-hidden mb-4 rounded-sm">
+      <div className="relative w-full aspect-[4/5] bg-[#F4EFE6] overflow-hidden mb-4 rounded-sm">
         <Image
-          src={product.imageUrl}
+          src={product.images[0]} // Use the first image from the array
           alt={product.name}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-500"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
 
@@ -39,9 +29,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           {product.name}
         </h3>
         
-        {/* Subtitle (Category & Color) */}
+        {/* Subtitle (Category & Finish) */}
         <p className="text-xs text-gray-500 mb-3">
-          {product.category} &middot; {product.color}
+          {product.category} &middot; {product.finish} {/* Replaced color with finish */}
         </p>
         
         {/* Price */}

@@ -1,46 +1,7 @@
 // components/home/ProductGrid.tsx
 import Link from "next/link";
-import ProductCard, { Product } from "./ProductCard";
-
-// 2. Mock data 
-const mockProducts: Product[] = [
-  {
-    id: "1",
-    name: "Scallop shell dish",
-    category: "Ceramic",
-    color: "soft ivory",
-    price: 28,
-    imageUrl: "/images/shell.jpg",  
-    href: "/products/scallop-shell-dish",
-  },
-  {
-    id: "2",
-    name: "Sea-glass bud vase",
-    category: "Glass",
-    color: "ocean green",
-    price: 42,
-    imageUrl: "/images/vase.jpg",
-    href: "/products/sea-glass-vase",
-  },
-  {
-    id: "3",
-    name: "Seahorse keepsake",
-    category: "Ceramic",
-    color: "chalk white",
-    price: 24,
-    imageUrl: "/images/horse.jpg",
-    href: "/products/seahorse-keepsake",
-  },
-  {
-    id: "4",
-    name: "Shell candle holder",
-    category: "Stoneware",
-    color: "warm sand",
-    price: 32,
-    imageUrl: "/images/candle.jpg",
-    href: "/products/shell-candle-holder",
-  },
-];
+import { products } from "@/app/products/data"; // <-- The real data
+import ProductCard from "./ProductCard"; // <-- Remove the { Product } import
 
 export default function ProductGrid() {
   return (
@@ -71,13 +32,11 @@ export default function ProductGrid() {
 
       {/* Product Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        {mockProducts.map((product) => (
+        {products.map((product) => ( // <-- Changed to products.map
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
 
-      
-
     </section>
   );
-}
+} 
