@@ -1,12 +1,12 @@
 // app/products/data.ts
 export interface Product {
-  id: string;           // Unique identifier (internal)
-  slug: string;         // SEO-friendly URL
+  id: string;           
+  slug: string;         
   name: string;
   price: number;
   description: string;
-  category: string;     // e.g., "Ceramic", "Glass"
-  finish: string;       // e.g., "Soft ivory"
+  category: string;     
+  finish: string;      
   size: string;
   images: string[];
   inStock: boolean;
@@ -24,9 +24,9 @@ export const products: Product[] = [
     finish: "Soft ivory",
     size: "One size · 16 × 14 × 4 cm",
     images: [
-      "/images/candle.jpg",
-      "/images/H(2).jpg",
-      "/images/vase.jpg",
+      "/images/shell.jpg",
+      "/images/candle2.jpg",
+      "/images/shell3.jpg",
     ],
     inStock: true,
     stock: 1,
@@ -42,8 +42,8 @@ export const products: Product[] = [
     size: "One size · 18 cm tall",
     images: [
       "/images/vase.jpg",
-      "/images/candle.jpg",
-      "/images/H(2).jpg"
+      "/images/vase1.jpg",
+      "/images/vase3.jpg"
     ],
     inStock: true,
     stock: 5,
@@ -58,8 +58,8 @@ export const products: Product[] = [
     finish: "Chalk white",
     size: "One size · 12 cm tall",
     images: [
-      "/images/product-3.jpg",
-      "/images/product-3-alt1.jpg",
+      "/images/horse.jpg",
+      "/images/hores.jpg",
     ],
     inStock: true,
     stock: 5,
@@ -74,8 +74,8 @@ export const products: Product[] = [
     finish: "Warm sand",
     size: "One size · 10 cm wide",
     images: [
-      "/images/product-4.jpg",
-      "/images/product-4-alt1.jpg",
+      "/images/candle.jpg",
+      "/images/shell2.jpg",
     ],
     inStock: true,
     stock: 5,

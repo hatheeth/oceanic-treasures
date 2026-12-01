@@ -1,7 +1,7 @@
 // components/home/ProductGrid.tsx
 import Link from "next/link";
-import { products } from "@/app/products/data"; // <-- The real data
-import ProductCard from "./ProductCard"; // <-- Remove the { Product } import
+import { products } from "@/app/products/data"; 
+import ProductCard from "./ProductCard"; 
 
 export default function ProductGrid() {
   return (

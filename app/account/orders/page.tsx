@@ -14,7 +14,7 @@ export default function OrdersPage() {
       statusColor: "bg-[#F4EFE6] text-[#9A7B4F]",
       message: "A little care before it leaves.",
       subMessage: "We're carefully packing your treasures.",
-      images: ["/images/product-1.jpg", "/images/product-2.jpg"],
+      images: ["/images/shell.jpg", "/images/vase.jpg"],
       footerText: "Estimated delivery · 30 Nov - 3 Dec 2024",
       action: "Track order"
     },
@@ -27,7 +27,7 @@ export default function OrdersPage() {
       statusColor: "bg-[#E2EBE9] text-[#173F40]",
       message: "A little coast, delivered.",
       subMessage: "Delivered safely. We hope they feel right at home.",
-      images: ["/images/product-3.jpg", "/images/product-4.jpg"],
+      images: ["/images/candle.jpg", "/images/hores.jpg"],
       footerText: "Delivered · 18 Oct 2024",
       action: "Shop again"
     },

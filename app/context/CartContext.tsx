@@ -17,6 +17,8 @@ interface CartContextType {
     cartSubtotal: number;
     cartCount: number;
     isLoaded: boolean;
+    clearCart: () => void;
+
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -25,6 +27,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const [cart, setCart] = useState<CartItem[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
 
+    const clearCart = () => {
+        setCart([]);
+    };
 
     useEffect(() => {
         try {
@@ -96,7 +101,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, cartSubtotal, cartCount, isLoaded }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, cartSubtotal, cartCount, isLoaded, clearCart }}>
             {children}
         </CartContext.Provider>
     );
